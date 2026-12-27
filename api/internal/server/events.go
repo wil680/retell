@@ -1,7 +1,6 @@
 package server
 
 import (
-	"encoding/json"
 	"net/http"
 	"time"
 
@@ -11,19 +10,24 @@ import (
 )
 
 func (s *Server) handleCreateEvent(w http.ResponseWriter, r *http.Request) {
-	// Check for valid ID
+	var input struct {
+		OccurredAt time.Time `json:"occurred_at"`
+		Source string `json:"source"`
+		Title string `json:"title"`
+	}
+	
+	// Check for valid incident ID
 	incidentID, err := uuid.Parse(chi.URLParam(r, "id"))
 	if err != nil {
 		writeError(w, http.StatusBadRequest, "invalid incident ID")
 		return
 	}
-	
-	var input struct {
-		Source string `json:"source"`
-		Title string `json:"title"`
-		OccurredAt time.Time `json:"occurred_at"`
+
+	err = decodeJSON(r, &input)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "invalid JSON")
+		return
 	}
-	err = json.NewDecoder(r.Body).Decode(&input)
 
 	if input.Source == "" || input.Title == "" || input.OccurredAt.IsZero() {
 		writeError(w, http.StatusBadRequest, "invalid source, title, or occurrence time")
