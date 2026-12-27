@@ -5,12 +5,20 @@
 package store
 
 import (
+	"time"
+
 	"github.com/google/uuid"
 )
 
-type Alert struct {
-	ID     uuid.UUID
-	Source string
-	Title  string
-	Url    *string
+type Event struct {
+	ID         uuid.UUID
+	IncidentID uuid.UUID
+	Source     string
+	Title      string
+	OccurredAt time.Time
+}
+
+type Incident struct {
+	ID    uuid.UUID
+	Title string
 }
