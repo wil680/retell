@@ -2,10 +2,11 @@
 @import "@fontsource-variable/jetbrains-mono";
 
 :root {
-  --background: #ede5d3;
-  --ink: #15191f;
-  --muted: #50555e;
-  --rule: #cbc5b4;
+  color-scheme: dark;
+  --background: #15191f;
+  --ink: #ede5d3;
+  --muted: #a09d94;
+  --rule: #353a42;
   --sans: "Inter Variable", system-ui, sans-serif;
   --mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
