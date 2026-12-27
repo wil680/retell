@@ -3,8 +3,6 @@ import { SiPagerduty, SiSentry, SiVercel } from "react-icons/si";
 import { useNavigate } from "react-router";
 import "./LandingPage.css";
 
-const INCIDENT_ID = "bf584f09-4bfc-40c4-98c4-3487b700e2cc"; // hardcoded until there's a list of incidents
-
 const EXAMPLE_EVENTS = [
   { time: "02:32", kind: "merge", text: "bump payments client" },
   { time: "03:12", kind: "alert", text: "5xx spike in checkout" },
@@ -35,11 +33,8 @@ export function LandingPage() {
             See your alerts, commits and Slack messages on one timeline, so you
             can work out what broke.
           </p>
-          <button
-            type="button"
-            onClick={() => navigate(`/incidents/${INCIDENT_ID}`)}
-          >
-            View incident
+          <button type="button" onClick={() => navigate("/incidents")}>
+            View incidents
           </button>
         </section>
 

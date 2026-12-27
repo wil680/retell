@@ -1,12 +1,24 @@
-import type { Event } from "./types";
+import type { Event, Incident } from "./types";
 
 const API_URL = "http://localhost:8080";
 
-export async function listIncidentEvents(incidentID: string): Promise<Event[]> {
-  const response = await fetch(`${API_URL}/incidents/${incidentID}/events`);
+async function getJSON<T>(path: string): Promise<T> {
+  const response = await fetch(`${API_URL}${path}`);
   if (!response.ok) {
     throw new Error(`Request failed: ${response.status}`);
   }
 
   return response.json();
+}
+
+export function listIncidents(): Promise<Incident[]> {
+  return getJSON("/incidents");
+}
+
+export function getIncident(incidentID: string): Promise<Incident> {
+  return getJSON(`/incidents/${incidentID}`);
+}
+
+export function listIncidentEvents(incidentID: string): Promise<Event[]> {
+  return getJSON(`/incidents/${incidentID}/events`);
 }

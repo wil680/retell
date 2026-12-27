@@ -1,10 +1,12 @@
 package server
 
 import (
+	"errors"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5"
 
 	"github.com/wil680/retell/api/internal/store"
 )
@@ -35,6 +37,36 @@ func (s *Server) handleCreateIncident(w http.ResponseWriter, r *http.Request) {
 	}
 
 	writeJSON(w, http.StatusCreated, incident)
+}
+
+func (s *Server) handleListIncidents(w http.ResponseWriter, r *http.Request) {
+	incidents, err := s.queries.ListIncidents(r.Context())
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "could not list incidents")
+		return
+	}
+
+	writeJSON(w, http.StatusOK, incidents)
+}
+
+func (s *Server) handleGetIncident(w http.ResponseWriter, r *http.Request) {
+	incidentID, err := uuid.Parse(chi.URLParam(r, "id"))
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "invalid incident ID")
+		return
+	}
+
+	incident, err := s.queries.GetIncident(r.Context(), incidentID)
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeError(w, http.StatusNotFound, "incident not found")
+		return
+	}
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "could not get incident")
+		return
+	}
+
+	writeJSON(w, http.StatusOK, incident)
 }
 
 func (s *Server) handleListIncidentEvents(w http.ResponseWriter, r *http.Request) {

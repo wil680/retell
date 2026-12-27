@@ -48,7 +48,7 @@ func (q *Queries) CreateEvent(ctx context.Context, arg CreateEventParams) (Event
 const createIncident = `-- name: CreateIncident :one
 INSERT INTO incidents (id, title)
 VALUES ($1, $2)
-RETURNING id, title
+RETURNING id, title, created_at
 `
 
 type CreateIncidentParams struct {
@@ -59,7 +59,19 @@ type CreateIncidentParams struct {
 func (q *Queries) CreateIncident(ctx context.Context, arg CreateIncidentParams) (Incident, error) {
 	row := q.db.QueryRow(ctx, createIncident, arg.ID, arg.Title)
 	var i Incident
-	err := row.Scan(&i.ID, &i.Title)
+	err := row.Scan(&i.ID, &i.Title, &i.CreatedAt)
+	return i, err
+}
+
+const getIncident = `-- name: GetIncident :one
+SELECT id, title, created_at FROM incidents
+WHERE id = $1
+`
+
+func (q *Queries) GetIncident(ctx context.Context, id uuid.UUID) (Incident, error) {
+	row := q.db.QueryRow(ctx, getIncident, id)
+	var i Incident
+	err := row.Scan(&i.ID, &i.Title, &i.CreatedAt)
 	return i, err
 }
 
@@ -85,6 +97,31 @@ func (q *Queries) ListIncidentEvents(ctx context.Context, incidentID uuid.UUID) 
 			&i.Title,
 			&i.OccurredAt,
 		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listIncidents = `-- name: ListIncidents :many
+SELECT id, title, created_at FROM incidents
+ORDER BY created_at DESC
+`
+
+func (q *Queries) ListIncidents(ctx context.Context) ([]Incident, error) {
+	rows, err := q.db.Query(ctx, listIncidents)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []Incident{}
+	for rows.Next() {
+		var i Incident
+		if err := rows.Scan(&i.ID, &i.Title, &i.CreatedAt); err != nil {
 			return nil, err
 		}
 		items = append(items, i)

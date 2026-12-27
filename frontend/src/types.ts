@@ -5,3 +5,9 @@ export type Event = {
   title: string;
   occurred_at: string;
 };
+
+export type Incident = {
+  id: string;
+  title: string;
+  created_at: string;
+};

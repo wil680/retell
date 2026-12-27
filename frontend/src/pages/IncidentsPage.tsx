@@ -1,19 +1,39 @@
 import { useEffect, useState } from "react";
-import { listIncidentEvents } from "../api";
-import { Timeline } from ".././components/Timeline";
-import type { Event } from "../types";
+import { Link } from "react-router";
+import { listIncidents } from "../api";
+import { formatDateTime } from "../format";
+import type { Incident } from "../types";
+import "./Incidents.css";
 
-export function IncidentPage({ incidentId }: { incidentId: string }) {
-  const [events, setEvents] = useState<Event[] | null>(null);
+export function IncidentsPage() {
+  const [incidents, setIncidents] = useState<Incident[] | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    listIncidentEvents(incidentId)
-      .then(setEvents)
-      .catch(() => setError("Could not load the timeline"));
-  }, [incidentId]);
+    listIncidents()
+      .then(setIncidents)
+      .catch(() => setError("Could not load incidents"));
+  }, []);
 
-  if (error) return <p>{error}</p>;
-  if (!events) return <p>Loading...</p>;
-  return <Timeline events={events} />;
+  return (
+    <main className="incidents">
+      <Link to="/">← Home</Link>
+      <h1>Incidents</h1>
+      {error && <p>{error}</p>}
+      {!error && !incidents && <p>Loading...</p>}
+      {incidents?.length === 0 && <p>No incidents yet</p>}
+      <ul>
+        {incidents?.map((incident) => (
+          <li key={incident.id}>
+            <Link className="incident-link" to={`/incidents/${incident.id}`}>
+              <span>{incident.title}</span>
+              <time dateTime={incident.created_at}>
+                {formatDateTime(incident.created_at)}
+              </time>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
 }

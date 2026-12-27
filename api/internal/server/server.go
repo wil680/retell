@@ -35,6 +35,8 @@ func New(pool *pgxpool.Pool) http.Handler {
 
 	router.Get("/healthz", server.handleHealth)
 
+	router.Get("/incidents", server.handleListIncidents)
+	router.Get("/incidents/{id}", server.handleGetIncident)
 	router.Get("/incidents/{id}/events", server.handleListIncidentEvents)
 
 	router.Post("/incidents/{id}/events", server.handleCreateEvent)
