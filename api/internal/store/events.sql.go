@@ -19,11 +19,11 @@ RETURNING id, incident_id, source, title, occurred_at
 `
 
 type CreateEventParams struct {
-	ID         uuid.UUID
-	IncidentID uuid.UUID
-	Source     string
-	Title      string
-	OccurredAt time.Time
+	ID         uuid.UUID `json:"id"`
+	IncidentID uuid.UUID `json:"incident_id"`
+	Source     string    `json:"source"`
+	Title      string    `json:"title"`
+	OccurredAt time.Time `json:"occurred_at"`
 }
 
 func (q *Queries) CreateEvent(ctx context.Context, arg CreateEventParams) (Event, error) {
@@ -52,8 +52,8 @@ RETURNING id, title
 `
 
 type CreateIncidentParams struct {
-	ID    uuid.UUID
-	Title string
+	ID    uuid.UUID `json:"id"`
+	Title string    `json:"title"`
 }
 
 func (q *Queries) CreateIncident(ctx context.Context, arg CreateIncidentParams) (Incident, error) {
@@ -75,7 +75,7 @@ func (q *Queries) ListIncidentEvents(ctx context.Context, incidentID uuid.UUID) 
 		return nil, err
 	}
 	defer rows.Close()
-	var items []Event
+	items := []Event{}
 	for rows.Next() {
 		var i Event
 		if err := rows.Scan(

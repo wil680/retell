@@ -11,14 +11,14 @@ import (
 )
 
 type Event struct {
-	ID         uuid.UUID
-	IncidentID uuid.UUID
-	Source     string
-	Title      string
-	OccurredAt time.Time
+	ID         uuid.UUID `json:"id"`
+	IncidentID uuid.UUID `json:"incident_id"`
+	Source     string    `json:"source"`
+	Title      string    `json:"title"`
+	OccurredAt time.Time `json:"occurred_at"`
 }
 
 type Incident struct {
-	ID    uuid.UUID
-	Title string
+	ID    uuid.UUID `json:"id"`
+	Title string    `json:"title"`
 }

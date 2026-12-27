@@ -10,14 +10,17 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/wil680/retell/api/internal/store"
 )
 
 type Server struct {
 	pool *pgxpool.Pool
+	queries *store.Queries
 }
 
 func New(pool *pgxpool.Pool) http.Handler {
-	server := &Server{pool: pool}
+	queries := store.New(pool)
+	server := &Server{pool: pool, queries: queries}
 
 	router := chi.NewRouter()
 	router.Use(
@@ -32,6 +35,11 @@ func New(pool *pgxpool.Pool) http.Handler {
 
 	router.Get("/healthz", server.handleHealth)
 
+	router.Get("/incidents/{id}/events", server.handleListIncidentEvents)
+
+	router.Post("/incidents/{id}/events", server.handleCreateEvent)
+	router.Post("/incidents", server.handleCreateIncident)
+	
 	return router
 }
 
@@ -42,11 +50,15 @@ func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 	err := s.pool.Ping(ctx)
 
 	if err != nil {
-		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status": "database unavailable"})
+		writeError(w, http.StatusServiceUnavailable, "database unavailable")
 		return
 	}
 
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
+}
+
+func writeError(w http.ResponseWriter, status int, message string) {
+	writeJSON(w, status, map[string]string{"error": message})
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
