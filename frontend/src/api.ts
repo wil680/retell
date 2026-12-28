@@ -1,24 +1,38 @@
-import type { Event, Incident, IncidentSummary } from "./types";
+import type {
+  CreateIncidentInput,
+  Event,
+  Incident,
+  IncidentSummary,
+} from "./types";
 
 const API_URL = "http://localhost:8080";
 
-async function getJSON<T>(path: string): Promise<T> {
-  const response = await fetch(`${API_URL}${path}`);
+async function request<T>(path: string, options?: RequestInit): Promise<T> {
+  const response = await fetch(`${API_URL}${path}`, options);
   if (!response.ok) {
-    throw new Error(`Request failed: ${response.status}`);
+    const body = await response.json().catch(() => null);
+    throw new Error(body?.error ?? `Request failed: ${response.status}`);
   }
 
   return response.json();
 }
 
 export function listIncidents(): Promise<IncidentSummary[]> {
-  return getJSON("/incidents");
+  return request("/incidents");
 }
 
 export function getIncident(incidentID: string): Promise<Incident> {
-  return getJSON(`/incidents/${incidentID}`);
+  return request(`/incidents/${incidentID}`);
 }
 
 export function listIncidentEvents(incidentID: string): Promise<Event[]> {
-  return getJSON(`/incidents/${incidentID}/events`);
+  return request(`/incidents/${incidentID}/events`);
+}
+
+export function createIncident(incident: CreateIncidentInput): Promise<Incident> {
+  return request("/incidents", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(incident),
+  });
 }

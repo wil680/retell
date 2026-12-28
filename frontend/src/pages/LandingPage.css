@@ -28,23 +28,9 @@
   line-height: 1.6;
 }
 
-.landing button {
+.landing .button {
   padding: 14px 22px;
-  border: 0;
-  border-radius: 4px;
-  background: var(--ink);
-  color: var(--background);
-  font: 600 1rem var(--sans);
-  cursor: pointer;
-}
-
-.landing button:hover {
-  opacity: 0.85;
-}
-
-.landing button:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
+  font-size: 1rem;
 }
 
 .landing-example {

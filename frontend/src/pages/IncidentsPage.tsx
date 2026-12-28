@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { listIncidents } from "../api";
 import { IncidentRow } from "../components/IncidentRow";
+import { NewIncident } from "../components/NewIncident";
 import { PageLayout } from "../components/PageLayout";
+import { Spinner } from "../components/Spinner";
 import type { IncidentSummary } from "../types";
 
 export function IncidentsPage() {
@@ -14,11 +16,16 @@ export function IncidentsPage() {
       .catch(() => setError("Could not load incidents"));
   }, []);
 
+  const apps = [...new Set(incidents?.map((incident) => incident.app))].sort();
+
   return (
     <PageLayout>
-      <h1>Incidents</h1>
+      <div className="incidents-title">
+        <h1>Incidents</h1>
+        <NewIncident apps={apps} />
+      </div>
       {error && <p>{error}</p>}
-      {!error && !incidents && <p>Loading...</p>}
+      {!error && !incidents && <Spinner />}
       {incidents?.length === 0 && <p>No incidents yet</p>}
       <ul>
         {incidents?.map((incident) => (

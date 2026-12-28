@@ -19,3 +19,9 @@ export type IncidentSummary = Incident & {
   event_count: number;
   last_event_title: string;
 };
+
+export type CreateIncidentInput = {
+  title: string;
+  app: string;
+  started_at?: string;
+};

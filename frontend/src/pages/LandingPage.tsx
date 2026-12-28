@@ -1,4 +1,4 @@
-import { FaAws, FaGithub, FaSlack } from "react-icons/fa6";
+import { FaAws, FaGithub, FaGitlab, FaSlack } from "react-icons/fa6";
 import { SiPagerduty, SiSentry, SiVercel } from "react-icons/si";
 import { useNavigate } from "react-router";
 import { Logo } from "../components/Logo";
@@ -14,6 +14,7 @@ const EXAMPLE_EVENTS = [
 const INTEGRATIONS = [
   { name: "Sentry", url: "https://sentry.io", Icon: SiSentry },
   { name: "GitHub", url: "https://github.com", Icon: FaGithub },
+  { name: "GitLab", url: "https://gitlab.com", Icon: FaGitlab },
   { name: "Slack", url: "https://slack.com", Icon: FaSlack },
   { name: "AWS", url: "https://aws.amazon.com", Icon: FaAws },
   { name: "Vercel", url: "https://vercel.com", Icon: SiVercel },
@@ -36,7 +37,11 @@ export function LandingPage() {
             See your alerts, commits and Slack messages on one timeline, so you
             can work out what broke.
           </p>
-          <button type="button" onClick={() => navigate("/incidents")}>
+          <button
+            type="button"
+            className="button"
+            onClick={() => navigate("/incidents")}
+          >
             View incidents
           </button>
         </section>
