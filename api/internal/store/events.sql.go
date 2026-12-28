@@ -45,51 +45,6 @@ func (q *Queries) CreateEvent(ctx context.Context, arg CreateEventParams) (Event
 	return i, err
 }
 
-const createIncident = `-- name: CreateIncident :one
-INSERT INTO incidents (id, title, app)
-VALUES ($1, $2, $3)
-RETURNING id, title, started_at, app, resolved_at, fix
-`
-
-type CreateIncidentParams struct {
-	ID    uuid.UUID `json:"id"`
-	Title string    `json:"title"`
-	App   string    `json:"app"`
-}
-
-func (q *Queries) CreateIncident(ctx context.Context, arg CreateIncidentParams) (Incident, error) {
-	row := q.db.QueryRow(ctx, createIncident, arg.ID, arg.Title, arg.App)
-	var i Incident
-	err := row.Scan(
-		&i.ID,
-		&i.Title,
-		&i.StartedAt,
-		&i.App,
-		&i.ResolvedAt,
-		&i.Fix,
-	)
-	return i, err
-}
-
-const getIncident = `-- name: GetIncident :one
-SELECT id, title, started_at, app, resolved_at, fix FROM incidents
-WHERE id = $1
-`
-
-func (q *Queries) GetIncident(ctx context.Context, id uuid.UUID) (Incident, error) {
-	row := q.db.QueryRow(ctx, getIncident, id)
-	var i Incident
-	err := row.Scan(
-		&i.ID,
-		&i.Title,
-		&i.StartedAt,
-		&i.App,
-		&i.ResolvedAt,
-		&i.Fix,
-	)
-	return i, err
-}
-
 const listIncidentEvents = `-- name: ListIncidentEvents :many
 SELECT id, incident_id, source, title, occurred_at FROM events
 WHERE incident_id = $1
@@ -111,38 +66,6 @@ func (q *Queries) ListIncidentEvents(ctx context.Context, incidentID uuid.UUID) 
 			&i.Source,
 			&i.Title,
 			&i.OccurredAt,
-		); err != nil {
-			return nil, err
-		}
-		items = append(items, i)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
-}
-
-const listIncidents = `-- name: ListIncidents :many
-SELECT id, title, started_at, app, resolved_at, fix FROM incidents
-ORDER BY started_at DESC
-`
-
-func (q *Queries) ListIncidents(ctx context.Context) ([]Incident, error) {
-	rows, err := q.db.Query(ctx, listIncidents)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	items := []Incident{}
-	for rows.Next() {
-		var i Incident
-		if err := rows.Scan(
-			&i.ID,
-			&i.Title,
-			&i.StartedAt,
-			&i.App,
-			&i.ResolvedAt,
-			&i.Fix,
 		); err != nil {
 			return nil, err
 		}

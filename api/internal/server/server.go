@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	"encoding/json"
 	"net/http"
 	"time"
 
@@ -33,15 +32,8 @@ func New(pool *pgxpool.Pool) http.Handler {
 		}),
 	)
 
-	router.Get("/healthz", server.handleHealth)
+	server.routes(router)
 
-	router.Get("/incidents", server.handleListIncidents)
-	router.Get("/incidents/{id}", server.handleGetIncident)
-	router.Get("/incidents/{id}/events", server.handleListIncidentEvents)
-
-	router.Post("/incidents/{id}/events", server.handleCreateEvent)
-	router.Post("/incidents", server.handleCreateIncident)
-	
 	return router
 }
 
@@ -57,18 +49,4 @@ func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 	}
 
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
-}
-
-func writeError(w http.ResponseWriter, status int, message string) {
-	writeJSON(w, status, map[string]string{"error": message})
-}
-
-func writeJSON(w http.ResponseWriter, status int, v any) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(status)
-	json.NewEncoder(w).Encode(v)
-}
-
-func decodeJSON(r *http.Request, input any) error {
-	return json.NewDecoder(r.Body).Decode(input)
 }
