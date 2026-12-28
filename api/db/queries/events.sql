@@ -1,11 +1,11 @@
 -- name: CreateIncident :one
-INSERT INTO incidents (id, title)
-VALUES ($1, $2)
+INSERT INTO incidents (id, title, app)
+VALUES ($1, $2, $3)
 RETURNING *;
 
 -- name: ListIncidents :many
 SELECT * FROM incidents
-ORDER BY created_at DESC;
+ORDER BY started_at DESC;
 
 -- name: GetIncident :one
 SELECT * FROM incidents
