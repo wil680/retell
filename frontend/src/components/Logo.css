@@ -1,0 +1,14 @@
+.logo {
+  color: var(--ink);
+  font: 700 1.125rem var(--mono);
+  text-decoration: none;
+}
+
+.logo:hover {
+  opacity: 0.75;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}

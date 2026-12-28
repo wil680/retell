@@ -69,19 +69,39 @@ func (q *Queries) GetIncident(ctx context.Context, id uuid.UUID) (Incident, erro
 }
 
 const listIncidents = `-- name: ListIncidents :many
-SELECT id, title, started_at, app, resolved_at, fix FROM incidents
-ORDER BY started_at DESC
+SELECT
+    incidents.id, incidents.title, incidents.started_at, incidents.app, incidents.resolved_at, incidents.fix,
+    (SELECT COUNT(*) FROM events WHERE events.incident_id = incidents.id) AS event_count,
+    COALESCE((
+        SELECT events.title FROM events
+        WHERE events.incident_id = incidents.id
+        ORDER BY events.occurred_at DESC
+        LIMIT 1
+    ), '')::text AS last_event_title
+FROM incidents
+ORDER BY incidents.started_at DESC
 `
 
-func (q *Queries) ListIncidents(ctx context.Context) ([]Incident, error) {
+type ListIncidentsRow struct {
+	ID             uuid.UUID  `json:"id"`
+	Title          string     `json:"title"`
+	StartedAt      time.Time  `json:"started_at"`
+	App            string     `json:"app"`
+	ResolvedAt     *time.Time `json:"resolved_at"`
+	Fix            *string    `json:"fix"`
+	EventCount     int64      `json:"event_count"`
+	LastEventTitle string     `json:"last_event_title"`
+}
+
+func (q *Queries) ListIncidents(ctx context.Context) ([]ListIncidentsRow, error) {
 	rows, err := q.db.Query(ctx, listIncidents)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	items := []Incident{}
+	items := []ListIncidentsRow{}
 	for rows.Next() {
-		var i Incident
+		var i ListIncidentsRow
 		if err := rows.Scan(
 			&i.ID,
 			&i.Title,
@@ -89,6 +109,8 @@ func (q *Queries) ListIncidents(ctx context.Context) ([]Incident, error) {
 			&i.App,
 			&i.ResolvedAt,
 			&i.Fix,
+			&i.EventCount,
+			&i.LastEventTitle,
 		); err != nil {
 			return nil, err
 		}

@@ -1,12 +1,9 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
+@import "./colors.css";
 
 :root {
   color-scheme: dark;
-  --background: #15191f;
-  --ink: #ede5d3;
-  --muted: #a09d94;
-  --rule: #353a42;
   --sans: "Inter Variable", system-ui, sans-serif;
   --mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }

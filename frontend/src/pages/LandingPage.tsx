@@ -1,6 +1,7 @@
 import { FaAws, FaGithub, FaSlack } from "react-icons/fa6";
 import { SiPagerduty, SiSentry, SiVercel } from "react-icons/si";
 import { useNavigate } from "react-router";
+import { Logo } from "../components/Logo";
 import "./LandingPage.css";
 
 const EXAMPLE_EVENTS = [
@@ -24,7 +25,9 @@ export function LandingPage() {
 
   return (
     <div className="landing">
-      <header className="landing-logo">retell</header>
+      <header>
+        <Logo />
+      </header>
 
       <main className="landing-main">
         <section className="landing-intro">

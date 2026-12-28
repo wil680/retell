@@ -5,10 +5,6 @@
   padding: 24px 32px;
 }
 
-.landing-logo {
-  font: 700 1.125rem var(--mono);
-}
-
 .landing-main {
   width: 100%;
   max-width: 1100px;

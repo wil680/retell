@@ -18,8 +18,17 @@ WHERE id = sqlc.arg(id)
 RETURNING *;
 
 -- name: ListIncidents :many
-SELECT * FROM incidents
-ORDER BY started_at DESC;
+SELECT
+    incidents.*,
+    (SELECT COUNT(*) FROM events WHERE events.incident_id = incidents.id) AS event_count,
+    COALESCE((
+        SELECT events.title FROM events
+        WHERE events.incident_id = incidents.id
+        ORDER BY events.occurred_at DESC
+        LIMIT 1
+    ), '')::text AS last_event_title
+FROM incidents
+ORDER BY incidents.started_at DESC;
 
 -- name: GetIncident :one
 SELECT * FROM incidents
