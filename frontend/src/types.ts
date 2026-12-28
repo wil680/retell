@@ -9,5 +9,5 @@ export type Event = {
 export type Incident = {
   id: string;
   title: string;
-  created_at: string;
+  started_at: string;
 };

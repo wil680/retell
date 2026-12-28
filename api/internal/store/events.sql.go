@@ -46,32 +46,47 @@ func (q *Queries) CreateEvent(ctx context.Context, arg CreateEventParams) (Event
 }
 
 const createIncident = `-- name: CreateIncident :one
-INSERT INTO incidents (id, title)
-VALUES ($1, $2)
-RETURNING id, title, created_at
+INSERT INTO incidents (id, title, app)
+VALUES ($1, $2, $3)
+RETURNING id, title, started_at, app, resolved_at, fix
 `
 
 type CreateIncidentParams struct {
 	ID    uuid.UUID `json:"id"`
 	Title string    `json:"title"`
+	App   string    `json:"app"`
 }
 
 func (q *Queries) CreateIncident(ctx context.Context, arg CreateIncidentParams) (Incident, error) {
-	row := q.db.QueryRow(ctx, createIncident, arg.ID, arg.Title)
+	row := q.db.QueryRow(ctx, createIncident, arg.ID, arg.Title, arg.App)
 	var i Incident
-	err := row.Scan(&i.ID, &i.Title, &i.CreatedAt)
+	err := row.Scan(
+		&i.ID,
+		&i.Title,
+		&i.StartedAt,
+		&i.App,
+		&i.ResolvedAt,
+		&i.Fix,
+	)
 	return i, err
 }
 
 const getIncident = `-- name: GetIncident :one
-SELECT id, title, created_at FROM incidents
+SELECT id, title, started_at, app, resolved_at, fix FROM incidents
 WHERE id = $1
 `
 
 func (q *Queries) GetIncident(ctx context.Context, id uuid.UUID) (Incident, error) {
 	row := q.db.QueryRow(ctx, getIncident, id)
 	var i Incident
-	err := row.Scan(&i.ID, &i.Title, &i.CreatedAt)
+	err := row.Scan(
+		&i.ID,
+		&i.Title,
+		&i.StartedAt,
+		&i.App,
+		&i.ResolvedAt,
+		&i.Fix,
+	)
 	return i, err
 }
 
@@ -108,8 +123,8 @@ func (q *Queries) ListIncidentEvents(ctx context.Context, incidentID uuid.UUID) 
 }
 
 const listIncidents = `-- name: ListIncidents :many
-SELECT id, title, created_at FROM incidents
-ORDER BY created_at DESC
+SELECT id, title, started_at, app, resolved_at, fix FROM incidents
+ORDER BY started_at DESC
 `
 
 func (q *Queries) ListIncidents(ctx context.Context) ([]Incident, error) {
@@ -121,7 +136,14 @@ func (q *Queries) ListIncidents(ctx context.Context) ([]Incident, error) {
 	items := []Incident{}
 	for rows.Next() {
 		var i Incident
-		if err := rows.Scan(&i.ID, &i.Title, &i.CreatedAt); err != nil {
+		if err := rows.Scan(
+			&i.ID,
+			&i.Title,
+			&i.StartedAt,
+			&i.App,
+			&i.ResolvedAt,
+			&i.Fix,
+		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)

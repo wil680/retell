@@ -1,15 +1,17 @@
 -- +goose Up
-ALERT TABLE incidents
-    ADD COLUMNS app TEXT NOT NULL DEFAULT 'unknown',
-    ADD COLUMN started_at TIMESTAMPTZ NOT NULL default now(), 
-    ADD COLUMN resolved_at TIMESTAMPTZ,
-    ADD COLUMN fix text;
+ALTER TABLE incidents RENAME COLUMN created_at TO started_at;
 
-UPDATE incidents SET started_at = created_at
+ALTER TABLE incidents
+    ADD COLUMN app TEXT NOT NULL DEFAULT 'unknown',
+    ADD COLUMN resolved_at TIMESTAMPTZ,
+    ADD COLUMN fix TEXT;
+
+ALTER TABLE incidents ALTER COLUMN app DROP DEFAULT;
 
 -- +goose Down
-ALERT TABLE incidents
-    DROP COLUMNS app,
-    DROP COLUMN started_at, 
+ALTER TABLE incidents
+    DROP COLUMN app,
     DROP COLUMN resolved_at,
     DROP COLUMN fix;
+
+ALTER TABLE incidents RENAME COLUMN started_at TO created_at;

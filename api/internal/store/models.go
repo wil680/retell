@@ -19,7 +19,10 @@ type Event struct {
 }
 
 type Incident struct {
-	ID        uuid.UUID `json:"id"`
-	Title     string    `json:"title"`
-	CreatedAt time.Time `json:"created_at"`
+	ID         uuid.UUID  `json:"id"`
+	Title      string     `json:"title"`
+	StartedAt  time.Time  `json:"started_at"`
+	App        string     `json:"app"`
+	ResolvedAt *time.Time `json:"resolved_at"`
+	Fix        *string    `json:"fix"`
 }

@@ -27,8 +27,8 @@ export function IncidentsPage() {
           <li key={incident.id}>
             <Link className="incident-link" to={`/incidents/${incident.id}`}>
               <span>{incident.title}</span>
-              <time dateTime={incident.created_at}>
-                {formatDateTime(incident.created_at)}
+              <time dateTime={incident.started_at}>
+                {formatDateTime(incident.started_at)}
               </time>
             </Link>
           </li>

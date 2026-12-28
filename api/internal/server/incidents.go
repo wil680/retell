@@ -14,6 +14,7 @@ import (
 func (s *Server) handleCreateIncident(w http.ResponseWriter, r *http.Request) {
 	var input struct {
 		Title string `json:"title"`
+		App string 	`json:"app"`
 	}
 
 	err := decodeJSON(r, &input)
@@ -22,14 +23,20 @@ func (s *Server) handleCreateIncident(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Manually creating incidents check
 	if input.Title == "" {
 		writeError(w, http.StatusBadRequest, "title is required")
+		return
+	}
+	if input.App == "" {
+		writeError(w, http.StatusBadRequest, "app is required")
 		return
 	}
 
 	incident, err := s.queries.CreateIncident(r.Context(), store.CreateIncidentParams{
 		ID: uuid.New(),
 		Title: input.Title,
+		App: input.App,
 	})
 	if err != nil { 
 		writeError(w, http.StatusInternalServerError, "could not create incident")
