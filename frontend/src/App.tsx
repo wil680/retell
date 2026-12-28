@@ -1,5 +1,4 @@
 import { BrowserRouter, Route, Routes, useParams } from "react-router";
-import "./App.css";
 import { IncidentPage } from "./pages/IncidentPage";
 import { IncidentsPage } from "./pages/IncidentsPage";
 import { LandingPage } from "./pages/LandingPage";

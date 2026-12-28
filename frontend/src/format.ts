@@ -1,11 +1,4 @@
 export function formatDateTime(value: string): string {
-  return new Date(value).toLocaleString(undefined, {
-    dateStyle: "medium",
-    timeStyle: "short",
-  });
-}
-
-export function formatShortDateTime(value: string): string {
   const date = new Date(value);
   const isThisYear = date.getFullYear() === new Date().getFullYear();
   const day = date.toLocaleDateString("en-US", {

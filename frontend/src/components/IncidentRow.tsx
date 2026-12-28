@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { formatShortDateTime, formatTimeAgo } from "../format";
+import { formatDateTime, formatTimeAgo } from "../format";
 import type { IncidentSummary } from "../types";
 import "./IncidentRow.css";
 
@@ -19,7 +19,7 @@ export function IncidentRow({ incident }: { incident: IncidentSummary }) {
     <li>
       <Link className="incident-row" to={`/incidents/${incident.id}`}>
         <time dateTime={incident.started_at}>
-          {formatShortDateTime(incident.started_at)}
+          {formatDateTime(incident.started_at)}
         </time>
         <span className={isOpen ? "incident-open" : "incident-muted"}>
           {isOpen ? "open" : "resolved"}
