@@ -1,4 +1,4 @@
-import type { Event, Incident } from "./types";
+import type { Event, Incident, IncidentSummary } from "./types";
 
 const API_URL = "http://localhost:8080";
 
@@ -11,7 +11,7 @@ async function getJSON<T>(path: string): Promise<T> {
   return response.json();
 }
 
-export function listIncidents(): Promise<Incident[]> {
+export function listIncidents(): Promise<IncidentSummary[]> {
   return getJSON("/incidents");
 }
 

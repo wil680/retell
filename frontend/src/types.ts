@@ -9,5 +9,13 @@ export type Event = {
 export type Incident = {
   id: string;
   title: string;
+  app: string;
   started_at: string;
+  resolved_at: string | null;
+  fix: string | null;
+};
+
+export type IncidentSummary = Incident & {
+  event_count: number;
+  last_event_title: string;
 };

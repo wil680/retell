@@ -1,5 +1,6 @@
 import { formatDateTime } from "../format.ts";
 import type { Event } from "../types.ts";
+import { LinkedText } from "./LinkedText.tsx";
 
 export function TimelineEvent({ event }: { event: Event }) {
   return (
@@ -7,8 +8,12 @@ export function TimelineEvent({ event }: { event: Event }) {
       <time dateTime={event.occurred_at}>
         {formatDateTime(event.occurred_at)}
       </time>
-      <strong>{event.source}</strong>
-      <span>{event.title}</span>
+      <strong>
+        <LinkedText text={event.source} />
+      </strong>
+      <span>
+        <LinkedText text={event.title} />
+      </span>
     </li>
   );
 }
