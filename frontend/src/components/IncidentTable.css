@@ -1,0 +1,102 @@
+.incident-table {
+  min-height: 0;
+  overflow-y: auto;
+  border-top: 1px solid var(--rule);
+  scrollbar-color: var(--rule) transparent;
+}
+
+.incident-table table {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.incident-table th,
+.incident-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.incident-table th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding-block: 8px;
+  background: var(--background);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.incident-table .col-started {
+  width: 9rem;
+}
+
+.incident-table .col-status {
+  width: 7rem;
+}
+
+.incident-table tbody tr {
+  position: relative;
+}
+
+.incident-table tbody tr:hover td,
+.incident-table tbody tr:focus-within td {
+  background: var(--highlight);
+}
+
+.incident-table time {
+  font: inherit;
+}
+
+.incident-table small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.incident-table .incident-link {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.incident-link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.incident-link:focus-visible {
+  outline: none;
+}
+
+.incident-link:focus-visible::after {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.incident-open {
+  color: var(--open);
+  font-weight: 600;
+}
+
+.incident-resolved {
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .incident-table .col-started {
+    width: 7.5rem;
+  }
+
+  .incident-table .col-status {
+    width: 5.5rem;
+  }
+}

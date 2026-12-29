@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { listIncidents } from "../api";
-import { IncidentRow } from "../components/IncidentRow";
+import { IncidentTable } from "../components/IncidentTable";
 import { NewIncident } from "../components/NewIncident";
 import { PageLayout } from "../components/PageLayout";
 import { Spinner } from "../components/Spinner";
@@ -27,11 +27,9 @@ export function IncidentsPage() {
       {error && <p>{error}</p>}
       {!error && !incidents && <Spinner />}
       {incidents?.length === 0 && <p>No incidents yet</p>}
-      <ul>
-        {incidents?.map((incident) => (
-          <IncidentRow key={incident.id} incident={incident} />
-        ))}
-      </ul>
+      {incidents && incidents.length > 0 && (
+        <IncidentTable incidents={incidents} />
+      )}
     </PageLayout>
   );
 }

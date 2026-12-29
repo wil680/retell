@@ -18,7 +18,7 @@
 
 .landing h1 {
   margin: 0;
-  font: 700 2.5rem/1.1 var(--mono);
+  font: 700 2.5rem/1.1 var(--sans);
 }
 
 .landing-intro p {
@@ -34,7 +34,7 @@
 }
 
 .landing-example {
-  font: 0.8125rem/1.5 var(--mono);
+  font: 0.8125rem/1.5 var(--sans);
 }
 
 .landing-example h2 {
@@ -74,7 +74,7 @@
 .landing-integrations h2 {
   margin: 0 0 12px;
   color: var(--muted);
-  font: 0.8125rem var(--mono);
+  font: 0.8125rem var(--sans);
 }
 
 .landing-integrations ul {

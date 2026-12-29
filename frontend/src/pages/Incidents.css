@@ -12,16 +12,14 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  width: 100%;
-  max-width: 946px;
   min-height: 0;
-  margin: 0 auto;
-  padding: 48px 32px 32px;
+  margin-left: 220px;
+  padding: 0 32px 32px;
 }
 
 .incidents h1 {
   margin: 24px 0;
-  font: 700 2rem/1.2 var(--mono);
+  font: 700 2rem/1.2 var(--sans);
   overflow-wrap: anywhere;
 }
 
@@ -53,26 +51,21 @@
 }
 
 .incidents time {
-  font: 0.8125rem/1.5 var(--mono);
+  font: 0.8125rem/1.5 var(--sans);
 }
 
-.incidents ul,
 .incidents ol {
   margin: 0;
   padding: 0;
   overflow-y: auto;
   list-style: none;
-  scrollbar-color: var(--rule) transparent;
-}
-
-.incidents ul:not(:empty),
-.incidents ol {
   border-top: 1px solid var(--rule);
+  scrollbar-color: var(--rule) transparent;
 }
 
 .incidents .incident-resolution {
   margin: -12px 0 24px;
-  font: 0.8125rem/1.5 var(--mono);
+  font: 0.8125rem/1.5 var(--sans);
   overflow-wrap: anywhere;
 }
 
@@ -100,11 +93,17 @@
 }
 
 .timeline-event strong {
-  font: 600 0.8125rem/1.5 var(--mono);
+  font: 600 0.8125rem/1.5 var(--sans);
 }
 
 @media (max-width: 600px) {
   .timeline-event {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .incidents {
+    margin-left: 0;
   }
 }

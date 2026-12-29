@@ -47,7 +47,7 @@ html:has(.modal[open]) {
 
 .modal-header h2 {
   margin: 0;
-  font: 700 1.5rem/1.2 var(--mono);
+  font: 700 1.5rem/1.2 var(--sans);
 }
 
 .modal-close {
