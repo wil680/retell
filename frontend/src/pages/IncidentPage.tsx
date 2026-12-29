@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getIncident, listIncidentEvents } from "../api";
 import { PageLayout } from "../components/PageLayout";
+import { ResolveIncident } from "../components/ResolveIncident";
 import { Spinner } from "../components/Spinner";
 import { Timeline } from "../components/Timeline";
+import { formatDateTime } from "../format";
 import type { Event, Incident } from "../types";
 
 export function IncidentPage({ incidentId }: { incidentId: string }) {
@@ -25,7 +27,22 @@ export function IncidentPage({ incidentId }: { incidentId: string }) {
       <Link to="/incidents">← All incidents</Link>
       {error && <p>{error}</p>}
       {!error && !events && <Spinner />}
-      {incident && <h1>{incident.title}</h1>}
+      {incident && (
+        <>
+          <div className="incidents-title">
+            <h1>{incident.title}</h1>
+            {!incident.resolved_at && (
+              <ResolveIncident incident={incident} onResolved={setIncident} />
+            )}
+          </div>
+          {incident.resolved_at && (
+            <p className="incident-resolution">
+              resolved {formatDateTime(incident.resolved_at)}
+              {incident.fix && ` · fix: ${incident.fix}`}
+            </p>
+          )}
+        </>
+      )}
       {events && <Timeline events={events} />}
     </PageLayout>
   );

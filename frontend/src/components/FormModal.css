@@ -1,17 +1,17 @@
-.new-incident {
+.form {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: start;
   gap: 24px;
 }
 
-.new-incident label {
+.form label {
   display: grid;
   gap: 8px;
   font-weight: 600;
 }
 
-.new-incident input {
+.form input {
   width: 100%;
   height: 44px;
   padding: 0 12px;
@@ -22,33 +22,33 @@
   font: 1rem var(--sans);
 }
 
-.new-incident input::placeholder {
+.form input::placeholder {
   color: var(--muted);
 }
 
-.new-incident input:focus-visible {
+.form input:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 1px;
 }
 
-.new-incident small {
+.form small {
   color: var(--muted);
   font-size: 0.8125rem;
   font-weight: 400;
 }
 
-.new-incident-title,
-.new-incident [role="alert"] {
+.form-wide,
+.form [role="alert"] {
   grid-column: 1 / -1;
 }
 
-.new-incident [role="alert"] {
+.form [role="alert"] {
   margin: 0;
   color: var(--open);
 }
 
 @media (max-width: 600px) {
-  .new-incident {
+  .form {
     grid-template-columns: minmax(0, 1fr);
   }
 }

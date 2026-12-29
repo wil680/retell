@@ -25,3 +25,10 @@ export type CreateIncidentInput = {
   app: string;
   started_at?: string;
 };
+
+export type UpdateIncidentInput = {
+  title?: string;
+  app?: string;
+  resolved_at?: string;
+  fix?: string;
+};

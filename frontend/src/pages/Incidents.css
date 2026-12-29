@@ -1,11 +1,22 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+}
+
 .incidents-header {
   padding: 24px 32px;
 }
 
 .incidents {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
   max-width: 946px;
+  min-height: 0;
   margin: 0 auto;
-  padding: 48px 32px;
+  padding: 48px 32px 32px;
 }
 
 .incidents h1 {
@@ -27,6 +38,10 @@
   text-decoration: none;
 }
 
+.incidents > a {
+  align-self: flex-start;
+}
+
 .incidents a:hover,
 .incidents a:focus-visible {
   color: var(--ink);
@@ -45,11 +60,20 @@
 .incidents ol {
   margin: 0;
   padding: 0;
+  overflow-y: auto;
   list-style: none;
+  scrollbar-color: var(--rule) transparent;
 }
 
-.incidents li:first-child {
+.incidents ul:not(:empty),
+.incidents ol {
   border-top: 1px solid var(--rule);
+}
+
+.incidents .incident-resolution {
+  margin: -12px 0 24px;
+  font: 0.8125rem/1.5 var(--mono);
+  overflow-wrap: anywhere;
 }
 
 .incidents li {

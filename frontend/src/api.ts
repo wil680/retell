@@ -3,6 +3,7 @@ import type {
   Event,
   Incident,
   IncidentSummary,
+  UpdateIncidentInput,
 } from "./types";
 
 const API_URL = "http://localhost:8080";
@@ -34,5 +35,16 @@ export function createIncident(incident: CreateIncidentInput): Promise<Incident>
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(incident),
+  });
+}
+
+export function updateIncident(
+  incidentID: string,
+  changes: UpdateIncidentInput,
+): Promise<Incident> {
+  return request(`/incidents/${incidentID}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(changes),
   });
 }
