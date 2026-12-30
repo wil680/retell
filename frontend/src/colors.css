@@ -1,8 +1,8 @@
 :root {
-  --background: #15191f; /* page background */
-  --highlight: #20272e; /* highlighted row */
-  --rule: #353a42; /* borders and dividers */
-  --ink: #ede5d3; /* main text, filled buttons */
-  --muted: #a09d94; /* secondary text */
-  --open: #e8ab57; /* open incidents */
+  --background: #191919; /* page background */
+  --highlight: #242424; /* highlighted row */
+  --rule: #3a3a3a; /* borders and dividers */
+  --ink: #e6e6e6; /* main text, filled buttons */
+  --muted: #9c9c9c; /* secondary text */
+  --open: #f26b61; /* open incidents, form errors */
 }

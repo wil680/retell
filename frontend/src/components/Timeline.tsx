@@ -1,4 +1,5 @@
 import type { Event } from "../types.ts";
+import "./Timeline.css";
 import { TimelineEvent } from "./TimelineEvent.tsx";
 
 export function Timeline({ events }: { events: Event[] }) {
@@ -6,7 +7,7 @@ export function Timeline({ events }: { events: Event[] }) {
     return <p>No events yet</p>;
   }
   return (
-    <ol>
+    <ol className="timeline">
       {events.map((event) => (
         <TimelineEvent key={event.id} event={event} />
       ))}

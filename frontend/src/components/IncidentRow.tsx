@@ -4,8 +4,6 @@ import type { IncidentSummary } from "../types";
 
 export function IncidentRow({ incident }: { incident: IncidentSummary }) {
   const isOpen = incident.resolved_at === null;
-  const events =
-    incident.event_count === 1 ? "1 event" : `${incident.event_count} events`;
 
   return (
     <tr title={`Started ${formatDateTime(incident.started_at)}`}>
@@ -13,11 +11,10 @@ export function IncidentRow({ incident }: { incident: IncidentSummary }) {
         <Link className="incident-link" to={`/incidents/${incident.id}`}>
           {incident.title}
         </Link>
-        <small>
-          {incident.app} · {events}
-        </small>
       </td>
-      <td className={isOpen ? "incident-open" : "incident-resolved"}>
+      <td className="incident-muted">{incident.app}</td>
+      <td className="incident-muted col-events">{incident.event_count}</td>
+      <td className={isOpen ? "incident-open" : "incident-muted"}>
         {isOpen ? "open" : "resolved"}
       </td>
       <td>

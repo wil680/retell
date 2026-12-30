@@ -15,30 +15,41 @@
 
 .incident-table th,
 .incident-table td {
-  padding: 14px 12px;
+  overflow: hidden;
+  padding: 9px 12px;
   border-bottom: 1px solid var(--rule);
   text-align: left;
-  vertical-align: top;
-  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .incident-table th {
   position: sticky;
   z-index: 1;
   top: 0;
-  padding-block: 8px;
   background: var(--background);
   color: var(--muted);
   font-size: 0.8125rem;
   font-weight: 500;
 }
 
-.incident-table .col-started {
-  width: 9rem;
+.incident-table .col-app {
+  width: 11rem;
+}
+
+.incident-table .col-events {
+  width: 5.5rem;
+  padding-right: 24px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .incident-table .col-status {
   width: 7rem;
+}
+
+.incident-table .col-started {
+  width: 9rem;
 }
 
 .incident-table tbody tr {
@@ -50,21 +61,13 @@
   background: var(--highlight);
 }
 
-.incident-table time {
-  font: inherit;
-}
-
-.incident-table small {
-  display: block;
-  margin-top: 2px;
+.incident-table time,
+.incident-table .incident-muted {
   color: var(--muted);
-  font-size: 0.8125rem;
 }
 
 .incident-table .incident-link {
   color: var(--ink);
-  font-size: 1rem;
-  font-weight: 600;
 }
 
 .incident-link::after {
@@ -84,19 +87,10 @@
 
 .incident-open {
   color: var(--open);
-  font-weight: 600;
-}
-
-.incident-resolved {
-  color: var(--muted);
 }
 
 @media (max-width: 700px) {
-  .incident-table .col-started {
-    width: 7.5rem;
-  }
-
-  .incident-table .col-status {
-    width: 5.5rem;
+  .incident-table table {
+    min-width: 640px;
   }
 }

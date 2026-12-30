@@ -9,6 +9,8 @@ export function IncidentTable({ incidents }: { incidents: IncidentSummary[] }) {
         <thead>
           <tr>
             <th>Incident</th>
+            <th className="col-app">App</th>
+            <th className="col-events">Events</th>
             <th className="col-status">Status</th>
             <th className="col-started">Started</th>
           </tr>

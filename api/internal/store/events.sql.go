@@ -15,7 +15,7 @@ import (
 const createEvent = `-- name: CreateEvent :one
 INSERT INTO events (id, incident_id, source, title, occurred_at)
 VALUES ($1, $2, $3, $4, $5)
-RETURNING id, incident_id, source, title, occurred_at
+RETURNING id, incident_id, source, title, occurred_at, external_id, url
 `
 
 type CreateEventParams struct {
@@ -41,12 +41,14 @@ func (q *Queries) CreateEvent(ctx context.Context, arg CreateEventParams) (Event
 		&i.Source,
 		&i.Title,
 		&i.OccurredAt,
+		&i.ExternalID,
+		&i.Url,
 	)
 	return i, err
 }
 
 const listIncidentEvents = `-- name: ListIncidentEvents :many
-SELECT id, incident_id, source, title, occurred_at FROM events
+SELECT id, incident_id, source, title, occurred_at, external_id, url FROM events
 WHERE incident_id = $1
 ORDER BY occurred_at
 `
@@ -66,6 +68,8 @@ func (q *Queries) ListIncidentEvents(ctx context.Context, incidentID uuid.UUID) 
 			&i.Source,
 			&i.Title,
 			&i.OccurredAt,
+			&i.ExternalID,
+			&i.Url,
 		); err != nil {
 			return nil, err
 		}

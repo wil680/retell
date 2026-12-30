@@ -16,6 +16,8 @@ type Event struct {
 	Source     string    `json:"source"`
 	Title      string    `json:"title"`
 	OccurredAt time.Time `json:"occurred_at"`
+	ExternalID *string   `json:"external_id"`
+	Url        *string   `json:"url"`
 }
 
 type Incident struct {

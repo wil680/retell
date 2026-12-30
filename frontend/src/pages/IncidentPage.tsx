@@ -36,10 +36,10 @@ export function IncidentPage({ incidentId }: { incidentId: string }) {
             )}
           </div>
           {incident.resolved_at && (
-            <p className="incident-resolution">
-              resolved {formatDateTime(incident.resolved_at)}
-              {incident.fix && ` · fix: ${incident.fix}`}
-            </p>
+            <div className="incident-resolution">
+              <p>Resolved {formatDateTime(incident.resolved_at)}</p>
+              {incident.fix && <p>Fix: {incident.fix}</p>}
+            </div>
           )}
         </>
       )}
