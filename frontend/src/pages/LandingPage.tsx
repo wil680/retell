@@ -35,7 +35,7 @@ export function LandingPage() {
           <h1>Got paged?</h1>
           <p>
             See your alerts, commits and Slack messages on one timeline, so you
-            can work out what broke.
+            can work out what broke
           </p>
           <button
             type="button"

@@ -1,0 +1,12 @@
+{
+  "action": "created",
+  "data": {
+    "issue": {
+      "id": "1234567890",
+      "title": "TypeError: Cannot read properties of undefined (reading 'total')",
+      "firstSeen": "2026-12-28T03:12:00.000000+00:00",
+      "web_url": "https://example.sentry.io/issues/1234567890/",
+      "project": { "slug": "checkout-api" }
+    }
+  }
+}
