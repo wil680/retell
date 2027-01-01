@@ -15,11 +15,12 @@ import (
 type Server struct {
 	pool *pgxpool.Pool
 	queries *store.Queries
+	sentrySecret string
 }
 
-func New(pool *pgxpool.Pool) http.Handler {
+func New(pool *pgxpool.Pool, sentrySecret string) http.Handler {
 	queries := store.New(pool)
-	server := &Server{pool: pool, queries: queries}
+	server := &Server{pool: pool, queries: queries, sentrySecret: sentrySecret}
 
 	router := chi.NewRouter()
 	router.Use(

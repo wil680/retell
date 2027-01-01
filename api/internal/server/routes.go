@@ -11,6 +11,7 @@ func (server *Server) routes(router chi.Router) {
 
 	router.Post("/incidents/{id}/events", server.handleCreateEvent)
 	router.Post("/incidents", server.handleCreateIncident)
+	router.Post("/webhooks/sentry", server.handleSentryWebhook)
 
 	router.Patch("/incidents/{id}", server.handleUpdateIncident)
 }

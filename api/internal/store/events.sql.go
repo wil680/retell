@@ -13,8 +13,8 @@ import (
 )
 
 const createEvent = `-- name: CreateEvent :one
-INSERT INTO events (id, incident_id, source, title, occurred_at)
-VALUES ($1, $2, $3, $4, $5)
+INSERT INTO events (id, incident_id, source, title, occurred_at, external_id, url)
+VALUES ($1, $2, $3, $4, $5, $6, $7)
 RETURNING id, incident_id, source, title, occurred_at, external_id, url
 `
 
@@ -24,6 +24,8 @@ type CreateEventParams struct {
 	Source     string    `json:"source"`
 	Title      string    `json:"title"`
 	OccurredAt time.Time `json:"occurred_at"`
+	ExternalID *string   `json:"external_id"`
+	Url        *string   `json:"url"`
 }
 
 func (q *Queries) CreateEvent(ctx context.Context, arg CreateEventParams) (Event, error) {
@@ -33,7 +35,34 @@ func (q *Queries) CreateEvent(ctx context.Context, arg CreateEventParams) (Event
 		arg.Source,
 		arg.Title,
 		arg.OccurredAt,
+		arg.ExternalID,
+		arg.Url,
 	)
+	var i Event
+	err := row.Scan(
+		&i.ID,
+		&i.IncidentID,
+		&i.Source,
+		&i.Title,
+		&i.OccurredAt,
+		&i.ExternalID,
+		&i.Url,
+	)
+	return i, err
+}
+
+const getEventBySource = `-- name: GetEventBySource :one
+SELECT id, incident_id, source, title, occurred_at, external_id, url FROM events
+WHERE source = $1 AND external_id = $2
+`
+
+type GetEventBySourceParams struct {
+	Source     string  `json:"source"`
+	ExternalID *string `json:"external_id"`
+}
+
+func (q *Queries) GetEventBySource(ctx context.Context, arg GetEventBySourceParams) (Event, error) {
+	row := q.db.QueryRow(ctx, getEventBySource, arg.Source, arg.ExternalID)
 	var i Event
 	err := row.Scan(
 		&i.ID,

@@ -15,6 +15,10 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 	json.NewEncoder(w).Encode(v)
 }
 
+func writeStatus(w http.ResponseWriter, status int) {
+	w.WriteHeader(status)
+}
+
 func decodeJSON(r *http.Request, input any) error {
 	return json.NewDecoder(r.Body).Decode(input)
 }
