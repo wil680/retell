@@ -1,0 +1,18 @@
+.settings-button {
+  display: flex;
+  margin: -8px;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.settings-button:hover {
+  color: var(--ink);
+}
+
+.settings-button:focus-visible {
+  outline: 2px solid var(--ink);
+}

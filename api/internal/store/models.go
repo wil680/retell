@@ -10,6 +10,14 @@ import (
 	"github.com/google/uuid"
 )
 
+type App struct {
+	ID     uuid.UUID `json:"id"`
+	Name   string    `json:"name"`
+	Sentry *string   `json:"sentry"`
+	Github *string   `json:"github"`
+	Gitlab *string   `json:"gitlab"`
+}
+
 type Event struct {
 	ID         uuid.UUID `json:"id"`
 	IncidentID uuid.UUID `json:"incident_id"`

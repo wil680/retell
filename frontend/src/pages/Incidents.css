@@ -11,22 +11,6 @@
   padding: 24px 32px;
 }
 
-.settings-link {
-  display: flex;
-  margin: -8px;
-  padding: 8px;
-  color: var(--muted);
-  font-size: 1.25rem;
-}
-
-.settings-link:hover {
-  color: var(--ink);
-}
-
-.settings-link:focus-visible {
-  outline: 2px solid var(--ink);
-}
-
 .page-body {
   display: flex;
   flex: 1;
