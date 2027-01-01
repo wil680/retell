@@ -13,7 +13,7 @@ export function IncidentRow({ incident }: { incident: IncidentSummary }) {
         </Link>
       </td>
       <td className="incident-muted">{incident.app}</td>
-      <td className="incident-muted col-events">{incident.event_count}</td>
+      <td className="incident-muted col-events">{incident.event_count || "-"}</td>
       <td className={isOpen ? "incident-open" : "incident-muted"}>
         {isOpen ? "open" : "resolved"}
       </td>

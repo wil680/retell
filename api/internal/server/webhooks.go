@@ -9,8 +9,10 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"time"
 
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/wil680/retell/api/internal/sentry"
 	"github.com/wil680/retell/api/internal/store"
@@ -41,13 +43,21 @@ func (s *Server) handleSentryWebhook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if webhook.Action == "created" {
+	switch webhook.Action {
+	case "created":
 		err = s.createSentryIncident(r.Context(), webhook.Data.Issue)
-		if err != nil && !isDuplicate(err) {
-			log.Printf("save sentry issue: %v", err)
-			writeError(w, http.StatusInternalServerError, "could not save issue")
-			return
+		if isDuplicate(err) {
+			err = nil
 		}
+	case "resolved":
+		err = s.resolveSentryIncident(r.Context(), webhook.Data.Issue)
+	default:
+		log.Printf("ignored sentry issue %s: %s", webhook.Action, webhook.Data.Issue.ID)
+	}
+	if err != nil {
+		log.Printf("handle sentry issue %s: %v", webhook.Action, err)
+		writeError(w, http.StatusInternalServerError, "could not save issue")
+		return
 	}
 
 	writeStatus(w, http.StatusOK)
@@ -87,6 +97,35 @@ func (s *Server) createSentryIncident(ctx context.Context, issue sentry.Issue) e
 	}
 
 	return tx.Commit(ctx)
+}
+
+func (s *Server) resolveSentryIncident(ctx context.Context, issue sentry.Issue) error {
+	event, err := s.queries.GetEventBySource(ctx, store.GetEventBySourceParams{
+		Source:     "sentry",
+		ExternalID: &issue.ID,
+	})
+	if errors.Is(err, pgx.ErrNoRows) {
+		log.Printf("no incident for sentry issue %s", issue.ID)
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+
+	incident, err := s.queries.GetIncident(ctx, event.IncidentID)
+	if err != nil {
+		return err
+	}
+	if incident.ResolvedAt != nil {
+		return nil
+	}
+
+	now := time.Now()
+	_, err = s.queries.UpdateIncident(ctx, store.UpdateIncidentParams{
+		ID:         incident.ID,
+		ResolvedAt: &now,
+	})
+	return err
 }
 
 func isDuplicate(err error) bool {

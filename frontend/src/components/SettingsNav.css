@@ -1,0 +1,41 @@
+.settings-nav {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  width: 220px;
+  padding: 24px 24px 0 20px;
+}
+
+.settings-nav a {
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--muted);
+  font: 500 0.875rem/1.5 var(--sans);
+  text-decoration: none;
+}
+
+.settings-nav a:hover {
+  color: var(--ink);
+}
+
+.settings-nav a.active {
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+.settings-nav a:focus-visible {
+  outline: 2px solid var(--ink);
+}
+
+.settings-nav + .incidents {
+  margin-left: 0;
+}
+
+@media (max-width: 900px) {
+  .settings-nav {
+    flex-direction: row;
+    width: auto;
+    padding: 0 20px;
+  }
+}

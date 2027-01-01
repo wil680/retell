@@ -19,5 +19,12 @@ export function formatTimeAgo(value: string): string {
 
   if (minutes < 120) return `${Math.max(minutes, 0)} min ago`;
   if (minutes < 48 * 60) return `${Math.floor(minutes / 60)} hours ago`;
-  return `${Math.floor(minutes / (24 * 60))} days ago`;
+
+  const days = Math.floor(minutes / (24 * 60));
+  const months = Math.floor(days / (365.25 / 12));
+  const years = Math.floor(days / 365.25);
+
+  if (months < 1) return `${days} days ago`;
+  if (years < 1) return months === 1 ? "1 month ago" : `${months} months ago`;
+  return years === 1 ? "1 year ago" : `${years} years ago`;
 }

@@ -5,13 +5,39 @@
 }
 
 .incidents-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding: 24px 32px;
+}
+
+.settings-link {
+  display: flex;
+  margin: -8px;
+  padding: 8px;
+  color: var(--muted);
+  font-size: 1.25rem;
+}
+
+.settings-link:hover {
+  color: var(--ink);
+}
+
+.settings-link:focus-visible {
+  outline: 2px solid var(--ink);
+}
+
+.page-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
 }
 
 .incidents {
   display: flex;
   flex: 1;
   flex-direction: column;
+  min-width: 0;
   min-height: 0;
   margin-left: 220px;
   padding: 0 32px 32px;
@@ -60,6 +86,10 @@
 }
 
 @media (max-width: 900px) {
+  .page-body {
+    flex-direction: column;
+  }
+
   .incidents {
     margin-left: 0;
   }
