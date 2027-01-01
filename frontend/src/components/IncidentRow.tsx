@@ -6,7 +6,10 @@ export function IncidentRow({ incident }: { incident: IncidentSummary }) {
   const isOpen = incident.resolved_at === null;
 
   return (
-    <tr title={`Started ${formatDateTime(incident.started_at)}`}>
+    <tr
+      className="incident-row"
+      title={`Started ${formatDateTime(incident.started_at)}`}
+    >
       <td>
         <Link className="incident-link" to={`/incidents/${incident.id}`}>
           {incident.title}

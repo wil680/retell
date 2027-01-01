@@ -1,72 +1,32 @@
-.incident-table {
-  min-height: 0;
-  overflow-y: auto;
-  border-top: 1px solid var(--rule);
-  scrollbar-color: var(--rule) transparent;
-}
-
-.incident-table table {
-  width: 100%;
-  border-spacing: 0;
-  table-layout: fixed;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.incident-table th,
-.incident-table td {
-  overflow: hidden;
-  padding: 9px 12px;
-  border-bottom: 1px solid var(--rule);
-  text-align: left;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.incident-table th {
-  position: sticky;
-  z-index: 1;
-  top: 0;
-  background: var(--background);
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.incident-table .col-app {
+.table .col-app {
   width: 11rem;
 }
 
-.incident-table .col-events {
+.table .col-events {
   width: 5.5rem;
   padding-right: 24px;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-.incident-table .col-status {
+.table .col-status {
   width: 7rem;
 }
 
-.incident-table .col-started {
+.table .col-started {
   width: 9rem;
 }
 
-.incident-table tbody tr {
+.incident-row {
   position: relative;
 }
 
-.incident-table tbody tr:hover td,
-.incident-table tbody tr:focus-within td {
-  background: var(--highlight);
-}
-
-.incident-table time,
-.incident-table .incident-muted {
+.table time,
+.table .incident-muted {
   color: var(--muted);
 }
 
-.incident-table .incident-link {
+.table .incident-link {
   color: var(--ink);
 }
 
@@ -87,10 +47,4 @@
 
 .incident-open {
   color: var(--open);
-}
-
-@media (max-width: 700px) {
-  .incident-table table {
-    min-width: 640px;
-  }
 }

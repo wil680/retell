@@ -1,4 +1,6 @@
 import type {
+  App,
+  CreateAppInput,
   CreateIncidentInput,
   Event,
   Incident,
@@ -16,6 +18,18 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   }
 
   return response.json();
+}
+
+export function listApps(): Promise<App[]> {
+  return request("/apps");
+}
+
+export function createApp(app: CreateAppInput): Promise<App> {
+  return request("/apps", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(app),
+  });
 }
 
 export function listIncidents(): Promise<IncidentSummary[]> {

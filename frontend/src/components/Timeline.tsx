@@ -1,4 +1,4 @@
-import type { Event } from "../types.ts";
+import type { Event } from "../types";
 import "./Timeline.css";
 import { TimelineEvent } from "./TimelineEvent.tsx";
 

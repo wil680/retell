@@ -1,0 +1,38 @@
+.table:has(.app-row) {
+  margin-top: 16px;
+  border-top: 0;
+}
+
+.table:has(.app-row) tbody::before {
+  display: block;
+  height: 10px;
+  content: "";
+}
+
+.table .app-row td {
+  border-bottom: 0;
+}
+
+.app-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--ink);
+  font: inherit;
+}
+
+.app-input::placeholder {
+  color: color-mix(in srgb, var(--muted) 65%, var(--background));
+}
+
+.app-input:hover {
+  border-color: var(--muted);
+}
+
+.app-input:focus-visible {
+  border-color: var(--ink);
+  outline: 1px solid var(--ink);
+}

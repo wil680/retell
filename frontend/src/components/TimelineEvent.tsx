@@ -1,5 +1,5 @@
 import { formatDateTime } from "../format.ts";
-import type { Event } from "../types.ts";
+import type { Event } from "../types";
 import { LinkedText } from "./LinkedText.tsx";
 
 export function TimelineEvent({ event }: { event: Event }) {
