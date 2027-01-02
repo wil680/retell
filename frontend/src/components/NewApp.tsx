@@ -23,7 +23,7 @@ export function NewApp({ onCreated }: { onCreated: (app: App) => void }) {
       submitLabel="Add app"
       onSubmit={create}
     >
-      <label>
+      <label className="form-wide">
         <span>
           App name <span aria-hidden="true">*</span>
         </span>

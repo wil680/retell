@@ -16,4 +16,5 @@ func (server *Server) routes(router chi.Router) {
 	router.Post("/apps", server.handleCreateApp)
 
 	router.Patch("/incidents/{id}", server.handleUpdateIncident)
+	router.Patch("/apps/{id}", server.handleUpdateApp)
 }

@@ -12,3 +12,5 @@ export type CreateAppInput = {
   github: string;
   gitlab: string;
 };
+
+export type UpdateAppInput = Partial<Omit<CreateAppInput, "name">>;

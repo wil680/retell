@@ -80,3 +80,38 @@ func (q *Queries) ListApps(ctx context.Context) ([]App, error) {
 	}
 	return items, nil
 }
+
+const updateApp = `-- name: UpdateApp :one
+UPDATE apps
+SET sentry = NULLIF(COALESCE($1, sentry), ''),
+    github = NULLIF(COALESCE($2, github), ''),
+    gitlab = NULLIF(COALESCE($3, gitlab), '')
+WHERE id = $4
+RETURNING id, name, sentry, github, gitlab
+`
+
+type UpdateAppParams struct {
+	Sentry *string   `json:"sentry"`
+	Github *string   `json:"github"`
+	Gitlab *string   `json:"gitlab"`
+	ID     uuid.UUID `json:"id"`
+}
+
+// null leaves a field alone, an empty string clears it
+func (q *Queries) UpdateApp(ctx context.Context, arg UpdateAppParams) (App, error) {
+	row := q.db.QueryRow(ctx, updateApp,
+		arg.Sentry,
+		arg.Github,
+		arg.Gitlab,
+		arg.ID,
+	)
+	var i App
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.Sentry,
+		&i.Github,
+		&i.Gitlab,
+	)
+	return i, err
+}

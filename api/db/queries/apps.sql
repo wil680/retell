@@ -12,3 +12,11 @@ RETURNING *;
 -- name: ListApps :many
 SELECT * FROM apps
 ORDER BY name;
+
+-- name: UpdateApp :one
+UPDATE apps
+SET sentry = NULLIF(COALESCE(sqlc.narg(sentry), sentry), ''),
+    github = NULLIF(COALESCE(sqlc.narg(github), github), ''),
+    gitlab = NULLIF(COALESCE(sqlc.narg(gitlab), gitlab), '')
+WHERE id = sqlc.arg(id)
+RETURNING *;

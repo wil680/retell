@@ -60,23 +60,14 @@ export function FormModal({
         ref={modal}
         title={title}
         footer={
-          <>
-            <button
-              type="button"
-              className="button button-secondary"
-              onClick={clearAndClose}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              form={formId}
-              className="button"
-              disabled={isSaving}
-            >
-              {isSaving ? "Saving..." : submitLabel}
-            </button>
-          </>
+          <button
+            type="submit"
+            form={formId}
+            className="button"
+            disabled={isSaving}
+          >
+            {isSaving ? "Saving..." : submitLabel}
+          </button>
         }
       >
         <form

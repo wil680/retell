@@ -34,15 +34,13 @@ html:has(.modal[open]) {
 .modal-body {
   flex: 1;
   overflow-y: auto;
-  padding: 8px 24px 32px;
+  padding: 8px 24px;
 }
 
 .modal-footer {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
-  padding: 12px 24px;
-  border-top: 1px solid var(--rule);
+  padding: 16px 24px 24px;
 }
 
 .modal-header h2 {

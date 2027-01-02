@@ -1,5 +1,6 @@
 .table:has(.app-row) {
   margin-top: 16px;
+  padding-bottom: 4px; /* room for an error under the last row */
   border-top: 0;
 }
 
@@ -10,7 +11,12 @@
 }
 
 .table .app-row td {
+  padding-block: 15px;
   border-bottom: 0;
+}
+
+.table td:has(.app-field) {
+  overflow: visible;
 }
 
 .app-input {
@@ -26,6 +32,33 @@
 
 .app-input::placeholder {
   color: color-mix(in srgb, var(--muted) 65%, var(--background));
+}
+
+.app-input[aria-invalid="true"] {
+  border-color: var(--open);
+}
+
+.app-field {
+  position: relative;
+}
+
+/* Sits in the gap between rows so the row keeps its height */
+.app-row .app-input-error {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  overflow: hidden;
+  width: 100%;
+  margin: 3px 0 0;
+  color: var(--open);
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-input-error::first-letter {
+  text-transform: uppercase;
 }
 
 .app-input:hover {

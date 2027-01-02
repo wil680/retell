@@ -1,5 +1,6 @@
 import { integrations } from "../integrations";
 import type { App } from "../types";
+import { AppInput } from "./AppInput";
 import "./AppTable.css";
 import { Table } from "./Table";
 
@@ -18,17 +19,9 @@ export function AppTable({ apps }: { apps: App[] }) {
         {apps.map((app) => (
           <tr key={app.id} className="app-row">
             <td>{app.name}</td>
-            {integrations.map(({ key, label, placeholder }) => (
-              <td key={key}>
-                <input
-                  className="app-input"
-                  name={key}
-                  defaultValue={app[key] ?? ""}
-                  placeholder={placeholder}
-                  aria-label={`${label} for ${app.name}`}
-                  autoComplete="off"
-                  spellCheck={false}
-                />
+            {integrations.map((integration) => (
+              <td key={integration.key}>
+                <AppInput app={app} integration={integration} />
               </td>
             ))}
           </tr>
