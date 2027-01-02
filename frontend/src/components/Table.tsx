@@ -1,9 +1,14 @@
 import type { ReactNode } from "react";
 import "./Table.css";
 
-export function Table({ children }: { children: ReactNode }) {
+type TableProps = {
+  clickable?: boolean;
+  children: ReactNode;
+};
+
+export function Table({ clickable = false, children }: TableProps) {
   return (
-    <div className="table">
+    <div className={clickable ? "table table-clickable" : "table"}>
       <table>{children}</table>
     </div>
   );

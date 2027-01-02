@@ -5,7 +5,7 @@ import { Table } from "./Table";
 
 export function IncidentTable({ incidents }: { incidents: IncidentSummary[] }) {
   return (
-    <Table>
+    <Table clickable>
       <thead>
         <tr>
           <th>Incident</th>
