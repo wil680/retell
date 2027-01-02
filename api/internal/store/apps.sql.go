@@ -50,6 +50,42 @@ func (q *Queries) CreateApp(ctx context.Context, arg CreateAppParams) (App, erro
 	return i, err
 }
 
+const createAppFromSentry = `-- name: CreateAppFromSentry :exec
+INSERT INTO apps (id, name, sentry)
+VALUES ($1, $2::text, $2::text)
+ON CONFLICT DO NOTHING
+`
+
+type CreateAppFromSentryParams struct {
+	ID      uuid.UUID `json:"id"`
+	Project string    `json:"project"`
+}
+
+func (q *Queries) CreateAppFromSentry(ctx context.Context, arg CreateAppFromSentryParams) error {
+	_, err := q.db.Exec(ctx, createAppFromSentry, arg.ID, arg.Project)
+	return err
+}
+
+const getAppBySentryProject = `-- name: GetAppBySentryProject :one
+SELECT id, name, sentry, github, gitlab FROM apps
+WHERE sentry = $1::text OR name = $1::text
+ORDER BY sentry = $1::text DESC NULLS LAST
+LIMIT 1
+`
+
+func (q *Queries) GetAppBySentryProject(ctx context.Context, project string) (App, error) {
+	row := q.db.QueryRow(ctx, getAppBySentryProject, project)
+	var i App
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.Sentry,
+		&i.Github,
+		&i.Gitlab,
+	)
+	return i, err
+}
+
 const listApps = `-- name: ListApps :many
 SELECT id, name, sentry, github, gitlab FROM apps
 ORDER BY name
@@ -97,7 +133,6 @@ type UpdateAppParams struct {
 	ID     uuid.UUID `json:"id"`
 }
 
-// null leaves a field alone, an empty string clears it
 func (q *Queries) UpdateApp(ctx context.Context, arg UpdateAppParams) (App, error) {
 	row := q.db.QueryRow(ctx, updateApp,
 		arg.Sentry,

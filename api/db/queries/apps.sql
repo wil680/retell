@@ -20,3 +20,14 @@ SET sentry = NULLIF(COALESCE(sqlc.narg(sentry), sentry), ''),
     gitlab = NULLIF(COALESCE(sqlc.narg(gitlab), gitlab), '')
 WHERE id = sqlc.arg(id)
 RETURNING *;
+
+-- name: GetAppBySentryProject :one
+SELECT * FROM apps
+WHERE sentry = sqlc.arg(project)::text OR name = sqlc.arg(project)::text
+ORDER BY sentry = sqlc.arg(project)::text DESC NULLS LAST
+LIMIT 1;
+
+-- name: CreateAppFromSentry :exec
+INSERT INTO apps (id, name, sentry)
+VALUES (sqlc.arg(id), sqlc.arg(project)::text, sqlc.arg(project)::text)
+ON CONFLICT DO NOTHING;

@@ -73,10 +73,15 @@ func (s *Server) createSentryIncident(ctx context.Context, issue sentry.Issue) e
 
 	queries := s.queries.WithTx(tx)
 
+	appName, err := findOrCreateSentryApp(ctx, queries, issue.Project.Slug)
+	if err != nil {
+		return err
+	}
+
 	incident, err := queries.CreateIncident(ctx, store.CreateIncidentParams{
 		ID:        uuid.New(),
 		Title:     issue.Title,
-		App:       issue.Project.Slug,
+		App:       appName,
 		StartedAt: &issue.FirstSeen,
 	})
 	if err != nil {
@@ -97,6 +102,22 @@ func (s *Server) createSentryIncident(ctx context.Context, issue sentry.Issue) e
 	}
 
 	return tx.Commit(ctx)
+}
+
+func findOrCreateSentryApp(ctx context.Context, queries *store.Queries, project string) (string, error) {
+	app, err := queries.GetAppBySentryProject(ctx, project)
+	if errors.Is(err, pgx.ErrNoRows) {
+		err = queries.CreateAppFromSentry(ctx, store.CreateAppFromSentryParams{
+			ID:      uuid.New(),
+			Project: project,
+		})
+		return project, err
+	}
+	if err != nil {
+		return "", err
+	}
+
+	return app.Name, nil
 }
 
 func (s *Server) resolveSentryIncident(ctx context.Context, issue sentry.Issue) error {
