@@ -45,7 +45,7 @@ func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 	err := s.pool.Ping(ctx)
 
 	if err != nil {
-		writeError(w, http.StatusServiceUnavailable, "database unavailable")
+		writeServerError(w, http.StatusServiceUnavailable, "database unavailable", err)
 		return
 	}
 

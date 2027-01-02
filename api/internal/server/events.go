@@ -42,7 +42,7 @@ func (s *Server) handleCreateEvent(w http.ResponseWriter, r *http.Request) {
 		OccurredAt: input.OccurredAt,
 	})
 	if err != nil {
-		writeError(w, http.StatusInternalServerError, "could not create event")
+		writeServerError(w, http.StatusInternalServerError, "could not create event", err)
 		return
 	}
 

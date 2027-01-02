@@ -42,7 +42,7 @@ func (s *Server) handleCreateIncident(w http.ResponseWriter, r *http.Request) {
 		StartedAt: input.StartedAt,
 	})
 	if err != nil { 
-		writeError(w, http.StatusInternalServerError, "could not create incident")
+		writeServerError(w, http.StatusInternalServerError, "could not create incident", err)
 		return
 	}
 
@@ -92,7 +92,7 @@ func (s *Server) handleUpdateIncident(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeError(w, http.StatusInternalServerError, "could not update incident")
+		writeServerError(w, http.StatusInternalServerError, "could not update incident", err)
 		return
 	}
 	
@@ -102,7 +102,7 @@ func (s *Server) handleUpdateIncident(w http.ResponseWriter, r *http.Request) {
 func (s *Server) handleListIncidents(w http.ResponseWriter, r *http.Request) {
 	incidents, err := s.queries.ListIncidents(r.Context())
 	if err != nil {
-		writeError(w, http.StatusInternalServerError, "could not list incidents")
+		writeServerError(w, http.StatusInternalServerError, "could not list incidents", err)
 		return
 	}
 
@@ -122,7 +122,7 @@ func (s *Server) handleGetIncident(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeError(w, http.StatusInternalServerError, "could not get incident")
+		writeServerError(w, http.StatusInternalServerError, "could not get incident", err)
 		return
 	}
 
@@ -138,7 +138,7 @@ func (s *Server) handleListIncidentEvents(w http.ResponseWriter, r *http.Request
 
 	events, err := s.queries.ListIncidentEvents(r.Context(), incidentID)
 	if err != nil {
-		writeError(w, http.StatusInternalServerError, "could not list events")
+		writeServerError(w, http.StatusInternalServerError, "could not list events", err)
 		return
 	}
 

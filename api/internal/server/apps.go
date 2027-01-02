@@ -11,7 +11,7 @@ import (
 func (s *Server) handleListApps(w http.ResponseWriter, r *http.Request) {
 	apps, err := s.queries.ListApps(r.Context())
 	if err != nil {
-		writeError(w, http.StatusInternalServerError, "could not list apps")
+		writeServerError(w, http.StatusInternalServerError, "could not list apps", err)
 		return
 	}
 
@@ -49,7 +49,7 @@ func (s *Server) handleCreateApp(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeError(w, http.StatusInternalServerError, "could not create app")
+		writeServerError(w, http.StatusInternalServerError, "could not create app", err)
 		return
 	}
 

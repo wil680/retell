@@ -2,11 +2,17 @@ package server
 
 import (
 	"encoding/json"
+	"log"
 	"net/http"
 )
 
 func writeError(w http.ResponseWriter, status int, message string) {
 	writeJSON(w, status, map[string]string{"error": message})
+}
+
+func writeServerError(w http.ResponseWriter, status int, message string, err error) {
+	log.Printf("%s: %v", message, err)
+	writeError(w, status, message)
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
